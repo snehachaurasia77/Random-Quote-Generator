@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Random Quote Generator</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Arial", sans-serif;
+      background: #f4f6f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .quote-box {
+      background: white;
+      padding: 2rem;
+      border-radius: 15px;
+      max-width: 500px;
+      text-align: center;
+      box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .quote-text {
+      font-size: 1.4rem;
+      font-style: italic;
+      margin-bottom: 1rem;
+    }
+
+    .quote-author {
+      font-size: 1.1rem;
+      margin-bottom: 1.5rem;
+      color: #555;
+    }
+
+    .quote-btn {
+      padding: 10px 20px;
+      border: none;
+      background: #4a90e2;
+      color: white;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .quote-btn:hover {
+      background: #357ABD;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="quote-box">
+    <p class="quote-text" id="quote">Loading quote...</p>
+    <p class="quote-author" id="author">- Author</p>
+    <button class="quote-btn" onclick="getNewQuote()">New Quote</button>
+  </div>
+
+  <script>
+    const quotes = [
+      { text: "The best way to get started is to quit talking and begin doing.", author: "Walt Disney" },
+      { text: "Don’t let yesterday take up too much of today.", author: "Will Rogers" },
+      { text: "It’s not whether you get knocked down, it’s whether you get up.", author: "Vince Lombardi" },
+      { text: "The harder you work for something, the greater you’ll feel when you achieve it.", author: "Unknown" },
+      { text: "Dream bigger. Do bigger.", author: "Unknown" },
+      { text: "Don’t watch the clock; do what it does. Keep going.", author: "Sam Levenson" }
+    ];
+
+    function getNewQuote() {
+      const random = quotes[Math.floor(Math.random() * quotes.length)];
+      document.getElementById("quote").textContent = "“" + random.text + "”";
+      document.getElementById("author").textContent = "- " + random.author;
+    }
+
+    // Load a random quote on page load
+    window.onload = getNewQuote;
+  </script>
+
+</body>
+</html>
